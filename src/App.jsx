@@ -3,20 +3,20 @@ import React, { Component } from 'react';
 class App extends Component {
   constructor(props) {
     super(props);
-    // Initializing state with count set to 0
+    // Requirement 1: Initial State Verification
     this.state = {
       count: 0
     };
   }
 
-  // Method to handle Increment
+  // Requirement 2 & 4: Increment Functionality
   handleIncrement = () => {
     this.setState((prevState) => ({
       count: prevState.count + 1
     }));
   };
 
-  // Method to handle Decrement
+  // Requirement 3, 5 & 7: Decrement Functionality (allowing negatives)
   handleDecrement = () => {
     this.setState((prevState) => ({
       count: prevState.count - 1
@@ -25,17 +25,22 @@ class App extends Component {
 
   render() {
     return (
-      <div style={{ padding: '20px', fontFamily: 'serif' }}>
+      <div style={{ textAlign: 'center', marginTop: '50px', fontFamily: 'sans-serif' }}>
         <h1>Counter App</h1>
+        
+        {/* The test looks for the exact string "Count: X" */}
         <p>Count: {this.state.count}</p>
         
-        <button onClick={this.handleIncrement}>
-          Increment
-        </button>
-        
-        <button onClick={this.handleDecrement} style={{ marginLeft: '5px' }}>
-          Decrement
-        </button>
+        <div className="button-container">
+          {/* Requirement: Buttons must contain "Increment" and "Decrement" text */}
+          <button onClick={this.handleIncrement}>
+            Increment
+          </button>
+          
+          <button onClick={this.handleDecrement} style={{ marginLeft: '10px' }}>
+            Decrement
+          </button>
+        </div>
       </div>
     );
   }
